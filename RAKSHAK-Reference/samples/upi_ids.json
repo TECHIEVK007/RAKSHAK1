@@ -1,0 +1,6 @@
+{
+  "_comment": "Made-up demo UPI IDs for testing Rakshak. Not real people or businesses. 'reported_demo_ids' play the role of IDs seen in earlier complaints.",
+  "reported_demo_ids": ["quickprofit.demo@fakebank", "goldtoken.pay@fakeupi", "earnfast99@demopay", "demo1@fakebank", "demo2@fakebank", "demo3@fakebank"],
+  "clean_demo_ids": ["ramesh.demo@fakebank", "shop.example@demopay"],
+  "invalid_examples": ["no-at-sign", "@fakebank", "name@", "name@bank.com", "a b@fakebank"]
+}

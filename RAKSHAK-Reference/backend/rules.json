@@ -1,0 +1,93 @@
+{
+  "_comment": "Rakshak rules. Edit keywords and weights here; no code change needed. Keywords are matched case-insensitively as plain text (en = English, te = Telugu, hi = Hinglish).",
+  "levels": {"low_max": 29, "medium_max": 69},
+
+  "_ai_comment": "extra_observations: quote-checked AI observations for Medium/High results. Off by default: the small qwen2.5-coder:3b model gave loosely related quotes in testing. Turn on for a bigger model.",
+  "ai": {"extra_observations": false},
+
+  "_token_comment": "Words before 'token' or 'coin' that are NOT crypto token names (e.g. 'access token' in app code).",
+  "token_name_ignore": ["the", "this", "that", "our", "your", "a", "an", "new", "free", "bonus", "reward", "my", "per", "one", "each",
+                        "crypto", "digital", "gold", "and", "of", "access", "auth", "oauth", "refresh", "session", "device", "push",
+                        "bearer", "api", "id", "csrf", "xsrf", "security", "fcm", "firebase", "google", "jwt", "cancellation",
+                        "invalid", "expired", "verification", "registration", "request", "client", "user", "app", "sync", "page",
+                        "continuation", "next", "resume", "upload", "download", "install", "notification", "sign", "login"],
+
+  "app_signs": [
+    {"id": "apk_only", "title": "App is shared only as an APK (not on Google Play)", "weight": 12,
+     "keywords": {
+       "en": ["download apk", "apk link", "not on play store", "not available on play store", "install from link", "allow unknown sources"],
+       "te": ["apk డౌన్‌లోడ్", "ప్లే స్టోర్‌లో లేదు", "లింక్ నుండి ఇన్‌స్టాల్"],
+       "hi": ["apk download karo", "play store pe nahi", "link se install karo"]}},
+    {"id": "upi_not_blockchain", "title": "Crypto/token scheme that collects money by UPI instead of on a blockchain", "weight": 12,
+     "keywords": {
+       "en": ["pay via upi", "send to upi", "upi payment", "scan qr and pay", "deposit by upi"],
+       "te": ["upi ద్వారా చెల్లించండి", "క్యూఆర్ స్కాన్ చేసి చెల్లించండి"],
+       "hi": ["upi se pay karo", "upi par bhejo", "qr scan karke pay karo"]}},
+    {"id": "no_tx_hashes", "title": "Crypto claims with no blockchain transaction hashes to verify", "weight": 8,
+     "keywords": {"en": [], "te": [], "hi": []}},
+    {"id": "token_no_listing", "title": "Named token has no market listing", "weight": 10,
+     "keywords": {"en": [], "te": [], "hi": []}},
+    {"id": "guaranteed_returns", "title": "Fixed or guaranteed returns promised", "weight": 15,
+     "keywords": {
+       "en": ["guaranteed return", "guaranteed profit", "fixed return", "fixed daily income", "fixed daily profit", "daily guaranteed", "guaranteed daily", "daily profit guaranteed", "daily income", "per day profit", "double your money", "triple your money", "money double", "100% safe", "no risk", "risk free", "assured return"],
+       "te": ["గ్యారంటీ", "స్థిర ఆదాయం", "స్థిర లాభం", "రోజువారీ లాభం", "రోజువారీ ఆదాయం", "రోజూ లాభం", "లాభం ఖాయం", "రెట్టింపు", "రిస్క్ లేదు"],
+       "hi": ["guaranteed return milega", "pakka profit", "fixed daily profit milega", "roz ka fixed profit", "rozana pakka munafa", "roz ki kamai", "daily income pakka", "paisa double", "koi risk nahi"]},
+     "_patterns_comment": "Regular expressions (case-insensitive) for amounts like '3% daily'. %{1,2} also matches '3%%', the way Android app text stores a percent sign. The money patterns catch 'Rs 1000, get Rs 5000 in 7 days', '₹500 → ₹2500' and '5x in a week': two amounts need a time limit or an arrow, so a plain price like 'Rs 299 for 28 days' is not flagged.",
+     "patterns": {
+       "en": ["\\d+(\\.\\d+)?\\s*%{1,2}\\s*(daily|per day|a day|every day|each day)", "(daily|per day|every day)\\s*\\d+(\\.\\d+)?\\s*%{1,2}",
+              "(₹|\\brs\\.?|\\binr)\\s*[\\d,]+.{0,30}?(₹|\\brs\\.?|\\binr)\\s*[\\d,]+\\s*(in|within)\\s*(a|one|\\d+)\\s*(days?|hours?|hrs?|weeks?|months?)\\b",
+              "(₹|\\brs\\.?|\\binr)\\s*[\\d,]+\\s*(→|->|=>|⇒)\\s*(₹|\\brs\\.?|\\binr)\\s*[\\d,]+",
+              "\\b\\d+(\\.\\d+)?\\s*x\\s+(returns?|profits?|in\\s+(a|one|\\d+)\\s+(days?|weeks?|months?))\\b"],
+       "te": ["(రోజుకు|రోజూ|ప్రతిరోజూ|రోజువారీ)\\s*\\d+(\\.\\d+)?\\s*%{1,2}", "\\d+(\\.\\d+)?\\s*%{1,2}\\s*(రోజువారీ|రోజుకు|ప్రతిరోజూ)",
+              "(₹|రూ\\.?|\\brs\\.?)\\s*[\\d,]+.{0,40}?(\\d+|ఒక)\\s*(రోజుల్లో|రోజులలో|వారంలో|నెలలో).{0,15}?(₹|రూ\\.?|\\brs\\.?)\\s*[\\d,]+",
+              "\\d+\\s*రెట్లు\\s*(లాభం|రాబడి|ఆదాయం|డబ్బు)"],
+       "hi": ["(roz|rozana|har din|daily)\\s*\\d+(\\.\\d+)?\\s*%{1,2}", "\\d+(\\.\\d+)?\\s*%{1,2}\\s*(roz|rozana|har din)",
+              "(₹|\\brs\\.?)\\s*[\\d,]+.{0,30}?(₹|\\brs\\.?)\\s*[\\d,]+\\s*(\\d+|ek)\\s*(din|hafte|mahine)\\s*(mein|me)\\b"]}},
+    {"id": "referral_earnings", "title": "Earnings depend on recruiting others (referrals)", "weight": 12,
+     "keywords": {
+       "en": ["refer and earn", "referral bonus", "invite friends", "team commission", "level income", "downline", "join under me"],
+       "te": ["రిఫరల్", "స్నేహితులను చేర్చండి", "ఆహ్వానించి సంపాదించండి", "టీమ్ కమీషన్"],
+       "hi": ["refer karo kamao", "dost ko join karao", "team banao", "level income milega"]}},
+    {"id": "withdrawal_problems", "title": "Withdrawal problems or fees to unlock money", "weight": 13,
+     "keywords": {
+       "en": ["withdrawal fee", "pay tax to withdraw", "unlock withdrawal", "withdrawal pending", "minimum withdrawal", "recharge to withdraw", "account frozen pay"],
+       "te": ["విత్‌డ్రా ఫీజు", "ఉపసంహరణ ఫీజు", "విత్‌డ్రా కావడం లేదు", "విత్‌డ్రా చేయడానికి చెల్లించండి"],
+       "hi": ["withdrawal ke liye fee", "paisa nahi nikal raha", "withdraw ke liye recharge", "tax bharo phir withdraw"]}},
+    {"id": "targets_students", "title": "Targets students or promises easy income", "weight": 8,
+     "keywords": {
+       "en": ["students", "college students", "earn from home", "easy income", "part time job", "no experience needed", "pocket money", "work from mobile"],
+       "te": ["విద్యార్థులు", "స్టూడెంట్స్", "ఇంటి నుండే సంపాదించండి", "పార్ట్ టైమ్", "సులభమైన ఆదాయం"],
+       "hi": ["students ke liye", "ghar baithe kamaye", "part time kaam", "mobile se kamao", "aasan kamai"]}},
+    {"id": "changing_payment_ids", "title": "Payment UPI IDs or wallets keep changing", "weight": 10,
+     "keywords": {
+       "en": ["new upi id", "upi id changed", "old upi id closed", "pay only to this new", "new payment id", "new wallet address"],
+       "te": ["కొత్త upi id", "కొత్త యూపీఐ", "పాత ఐడీ పనిచేయదు"],
+       "hi": ["naya upi id", "purana upi band", "ab is id par bhejo"]}}
+  ],
+
+  "crypto_keywords": {
+    "en": ["crypto", "usdt", "bitcoin", "blockchain", "web3", "staking", "mining reward", "coin price", "token price", "airdrop"],
+    "te": ["క్రిప్టో", "టోకెన్", "బిట్‌కాయిన్"],
+    "hi": ["crypto mein", "coin kharido", "token kharido"]
+  },
+
+  "link_signs": [
+    {"id": "new_domain", "title": "Website domain is very new", "weight": 25, "max_age_days": 180},
+    {"id": "sensitive_fields", "title": "Page asks for UPI PIN, card number or CVV", "weight": 35,
+     "field_patterns": ["upi pin", "upipin", "upi_pin", "mpin", "card number", "cardnumber", "card_number", "card no", "cvv", "cvc", "expiry"]},
+    {"id": "urgent_wording", "title": "Urgent reward or refund wording", "weight": 20,
+     "keywords": {
+       "en": ["claim your reward", "claim now", "refund pending", "you have won", "last chance", "act now", "expires today", "kyc expired", "account will be blocked", "cashback credited"],
+       "te": ["వెంటనే", "చివరి అవకాశం", "రీఫండ్", "బహుమతి గెలుచుకున్నారు", "ఖాతా బ్లాక్"],
+       "hi": ["turant", "jaldi karo", "inaam jeeta", "refund milega", "account band ho jayega"]}},
+    {"id": "apk_url_match", "title": "Link matches a URL found inside the uploaded APK", "weight": 20}
+  ],
+
+  "upi_signs": [
+    {"id": "seen_in_samples", "title": "UPI ID appears in Rakshak's sample list of reported IDs", "weight": 100}
+  ],
+
+  "risky_permissions": ["READ_SMS", "RECEIVE_SMS", "SEND_SMS", "READ_CONTACTS", "READ_CALL_LOG", "REQUEST_INSTALL_PACKAGES", "BIND_ACCESSIBILITY_SERVICE", "SYSTEM_ALERT_WINDOW", "QUERY_ALL_PACKAGES"],
+
+  "payment_code_patterns": ["upi://pay", "upi://", "phonepe", "paytm", "tez://", "gpay", "razorpay", "cashfree", "payu", "intent://pay", "walletaddress", "usdt"]
+}

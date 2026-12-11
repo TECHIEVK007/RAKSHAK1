@@ -1,0 +1,10 @@
+# requirements.txt - exact versions so every install behaves the same. Install: pip install -r requirements.txt
+fastapi==0.166.0
+starlette==1.10.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-whois==0.9.6
+google-play-scraper==1.4.0

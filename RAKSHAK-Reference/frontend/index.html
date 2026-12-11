@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- index.html - the Rakshak page: three tabs (app, link, UPI ID) and a shared results area. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakshak - check before you pay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap band-inner">
+    <div class="brand">
+      <svg class="shield" viewBox="0 0 48 56" aria-hidden="true" focusable="false">
+        <path class="shield-body" d="M24 2 44 10v18c0 14-9 22-20 26C13 50 4 42 4 28V10L24 2z"/>
+        <path class="shield-check" d="M15 28l6.5 6.5L34 20" fill="none" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1 class="wordmark">Rakshak <span class="te" lang="te">రక్షక్</span></h1>
+        <p class="tagline">Check before you pay.</p>
+      </div>
+    </div>
+    <p class="promise">Check an app, a link or a UPI ID for common warning signs before you send money.</p>
+    <p class="trust">Rakshak never asks for your UPI&nbsp;PIN, OTP or password. It shows risk signs only, not a final verdict.</p>
+    <div id="tool-status" class="status" aria-live="polite">Checking installed tools…</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav role="tablist" class="tabs" aria-label="What do you want to check?">
+    <button role="tab" aria-selected="true" data-tab="app">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Check an app</span>
+    </button>
+    <button role="tab" aria-selected="false" data-tab="link">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 14.5l5-5M8 12l-2 2a3.5 3.5 0 005 5l2-2M16 12l2-2a3.5 3.5 0 00-5-5l-2 2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Check a link</span>
+    </button>
+    <button role="tab" aria-selected="false" data-tab="upi">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6h10M7 10h10M8 6c3 0 5 1.5 5 4s-2 4-5 4h-.5L15 18" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Check a UPI ID</span>
+    </button>
+  </nav>
+
+  <section id="tab-app" class="panel" role="tabpanel">
+    <form id="form-app" class="card form">
+      <div class="field">
+        <label for="app-apk">APK file</label>
+        <p class="field-hint">.apk up to 50&nbsp;MB — the file is only read, never installed or run.</p>
+        <input id="app-apk" type="file" name="apk_file" accept=".apk">
+      </div>
+      <div class="field">
+        <label for="app-promo">Promo message</label>
+        <p class="field-hint">Paste the WhatsApp, Telegram or SMS text (up to 10,000 characters).</p>
+        <textarea id="app-promo" name="promo" rows="5" maxlength="10000"
+          placeholder="e.g. Invest ₹1,000, get ₹5,000 in 7 days. Guaranteed daily returns…"></textarea>
+      </div>
+      <div class="field">
+        <label for="app-shots">Screenshots</label>
+        <p class="field-hint">.png or .jpg, up to 5 files, 5&nbsp;MB each.</p>
+        <input id="app-shots" type="file" name="screenshots" accept=".png,.jpg,.jpeg" multiple>
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required>
+        <span>I understand my files are checked on this computer and deleted right after. I have blurred other
+          people's names, numbers and account details.</span>
+      </label>
+      <button type="submit" class="btn">Check app</button>
+    </form>
+  </section>
+
+  <section id="tab-link" class="panel" role="tabpanel" hidden>
+    <form id="form-link" class="card form">
+      <div class="field">
+        <label for="link-url">Website link</label>
+        <p class="field-hint">Must start with http or https.</p>
+        <input id="link-url" type="url" name="url" maxlength="2048" required placeholder="https://">
+      </div>
+      <p class="hint" id="apk-url-hint">Tip: check an app first and Rakshak will also compare this link with URLs found inside that APK.</p>
+      <button type="submit" class="btn">Check link</button>
+    </form>
+  </section>
+
+  <section id="tab-upi" class="panel" role="tabpanel" hidden>
+    <form id="form-upi" class="card form">
+      <div class="field">
+        <label for="upi-id">UPI ID</label>
+        <p class="field-hint">In the form name@bank.</p>
+        <input id="upi-id" type="text" name="upi_id" maxlength="320" required autocomplete="off" placeholder="name@bank">
+      </div>
+      <button type="submit" class="btn">Check UPI ID</button>
+    </form>
+    <p class="hint">For the official check, also search the
+      <a href="https://cybercrime.gov.in/Webform/suspect_search_repository.aspx" target="_blank" rel="noopener noreferrer">I4C Suspect Repository on cybercrime.gov.in</a>
+      (choose "UPI ID"). If that page has moved, start from <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</p>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
+</main>
+
+<footer class="wrap foot">
+  <p>Rakshak checks for common scam patterns to help you decide. It is a safety aid, not legal or financial advice,
+    and not a guarantee that an app or ID is safe.</p>
+  <p class="foot-help">Lost money or shared details? Call <strong>1930</strong> · report at
+    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></p>
+</footer>
+
+<template id="high-risk-template">
+  <div class="high-risk">
+    <h3>High risk: protect your own bank account</h3>
+    <p>If you send money into schemes like this, <strong>your own bank account could be frozen</strong>, because money
+      received from other victims may pass through it. Do not pay, and do not let anyone use your account or UPI ID.</p>
+    <ol>
+      <li>Lost money or shared details? Call the <strong>1930</strong> cyber fraud helpline right away.</li>
+      <li>Report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</li>
+      <li>Unregistered deposit or investment scheme? Report on <a href="https://sachet.rbi.org.in" target="_blank" rel="noopener noreferrer">RBI Sachet</a>.</li>
+      <li>Suspicious money flows or crypto platforms: information on <a href="https://fiuindia.gov.in" target="_blank" rel="noopener noreferrer">FIU-IND</a>.</li>
+    </ol>
+    <button type="button" class="copy">Copy short summary to share</button>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Made-up links for testing the "Check a link" tab. .example domains never resolve, so Rakshak
+# reports that the website's name could not be found (the correct, honest result).
+https://starnova-app.example/get
+http://claim-refund-now.example/kyc
+https://bluepeak-coin.example/
+# Real, safe test page run by IANA (resolves and loads):
+https://example.com/
+# Must be BLOCKED by Rakshak (private/local/bad scheme):
+http://127.0.0.1:8000/
+http://192.168.1.1/
+http://localhost/
+http://169.254.169.254/latest/meta-data/
+ftp://files.example/
+file:///C:/Windows/win.ini
